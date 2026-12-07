@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T18:00:07.560875+00:00",
-  "sourceQuoteAt": "2026-12-06T13:15:12.908Z",
-  "sourceQuoteAgeMinutes": 284.91088125,
+  "generatedAt": "2026-12-07T00:22:55.560596+00:00",
+  "sourceQuoteAt": "2026-12-06T21:15:13.155Z",
+  "sourceQuoteAgeMinutes": 187.70675993333333,
   "sourceQuoteFresh": false,
   "role": "INPUT_DIAGNOSTICS_ONLY",
   "currentProductionModelChanged": false,
@@ -10,8 +10,8 @@
   "privateApiUsed": false,
   "canRaiseSignal": false,
   "counts": {
-    "invalidOrUnavailableQuoteTime": 3490,
-    "duplicateChainTimestamp": 678
+    "invalidOrUnavailableQuoteTime": 3493,
+    "duplicateChainTimestamp": 683
   },
   "conflictingChainTimestamps": 0,
   "packages": [
@@ -28,7 +28,7 @@
           "coin": "KAS"
         }
       ],
-      "feedExpectedReturnPercent": 71.0706,
+      "feedExpectedReturnPercent": 70.5964,
       "conditionalDifficultyExpectedReturnPercent": null,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
@@ -46,7 +46,7 @@
           "coin": "KAS"
         }
       ],
-      "feedExpectedReturnPercent": 71.0706,
+      "feedExpectedReturnPercent": 70.5964,
       "conditionalDifficultyExpectedReturnPercent": null,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
@@ -54,7 +54,7 @@
     {
       "package": "Bronze S",
       "currency": "BTC",
-      "currentSignal": "GOOD",
+      "currentSignal": "WAIT",
       "checks": [
         {
           "status": "NOT_APPLICABLE",
@@ -64,7 +64,7 @@
           "coin": "ZEC"
         }
       ],
-      "feedExpectedReturnPercent": 88.3189,
+      "feedExpectedReturnPercent": 72.7267,
       "conditionalDifficultyExpectedReturnPercent": null,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
@@ -72,7 +72,7 @@
     {
       "package": "Bronze M",
       "currency": "BTC",
-      "currentSignal": "GOOD",
+      "currentSignal": "WAIT",
       "checks": [
         {
           "status": "NOT_APPLICABLE",
@@ -82,7 +82,7 @@
           "coin": "ZEC"
         }
       ],
-      "feedExpectedReturnPercent": 89.9247,
+      "feedExpectedReturnPercent": 73.1959,
       "conditionalDifficultyExpectedReturnPercent": null,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
@@ -90,30 +90,30 @@
     {
       "package": "Palladium S",
       "currency": "BTC",
-      "currentSignal": "NO BUY",
+      "currentSignal": "WAIT",
       "checks": [
         {
-          "status": "PASS",
+          "status": "WARNING",
           "algorithm": "SCRYPT",
-          "feedExpectedBlocks": 0.002883212177408513,
-          "difficultyExpectedBlocks": 0.0029764066430705443,
-          "signedDifferencePercent": -3.131107,
-          "absoluteDifferencePercent": 3.131107,
+          "feedExpectedBlocks": 0.0031381806622546643,
+          "difficultyExpectedBlocks": 0.0029861557640763437,
+          "signedDifferencePercent": 5.09099,
+          "absoluteDifferencePercent": 5.09099,
           "difficulty": 85975988.67173,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.0029763612267094137,
+          "bdiffRefinedExpectedBlocks": 0.002986110198955432,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 150.0,
-            "impliedBlockTimeSeconds": 145.30334005877523,
-            "networkHashrateDerivedExpectedBlocks": 0.002883212177408513,
+            "impliedBlockTimeSeconds": 157.6364853438252,
+            "networkHashrateDerivedExpectedBlocks": 0.0031381806622546643,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 0.9686889337251682,
+            "networkVsDifficultyMultiplier": 1.050909902292168,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -122,27 +122,27 @@
           "coin": "LTC"
         },
         {
-          "status": "WARNING",
+          "status": "PASS",
           "algorithm": "SCRYPT",
-          "feedExpectedBlocks": 0.008465096340092324,
-          "difficultyExpectedBlocks": 0.007685399579444266,
-          "signedDifferencePercent": 10.145169,
-          "absoluteDifferencePercent": 10.145169,
-          "difficulty": 33296837.87835,
+          "feedExpectedBlocks": 0.007390948325258721,
+          "difficultyExpectedBlocks": 0.00705947939021118,
+          "signedDifferencePercent": 4.695374,
+          "absoluteDifferencePercent": 4.695374,
+          "difficulty": 36367794.27393,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.007685282309553222,
+          "bdiffRefinedExpectedBlocks": 0.007059371671104274,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 60.0,
-            "impliedBlockTimeSeconds": 66.08710128280231,
-            "networkHashrateDerivedExpectedBlocks": 0.008465096340092324,
+            "impliedBlockTimeSeconds": 62.817224189425325,
+            "networkHashrateDerivedExpectedBlocks": 0.007390948325258721,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1014516880467051,
+            "networkVsDifficultyMultiplier": 1.046953736490422,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -151,38 +151,38 @@
           "coin": "DOGE"
         }
       ],
-      "feedExpectedReturnPercent": 100.327,
-      "conditionalDifficultyExpectedReturnPercent": 92.69259564150809,
+      "feedExpectedReturnPercent": 91.8262,
+      "conditionalDifficultyExpectedReturnPercent": 87.6562917655303,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
     {
       "package": "Palladium M",
       "currency": "BTC",
-      "currentSignal": "NO BUY",
+      "currentSignal": "WAIT",
       "checks": [
         {
-          "status": "PASS",
+          "status": "WARNING",
           "algorithm": "SCRYPT",
-          "feedExpectedBlocks": 0.029427085308892646,
-          "difficultyExpectedBlocks": 0.030378261054070804,
-          "signedDifferencePercent": -3.131107,
-          "absoluteDifferencePercent": 3.131107,
+          "feedExpectedBlocks": 0.03203136801329736,
+          "difficultyExpectedBlocks": 0.030479651912531117,
+          "signedDifferencePercent": 5.09099,
+          "absoluteDifferencePercent": 5.09099,
           "difficulty": 85975988.67173,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.030377797518593295,
+          "bdiffRefinedExpectedBlocks": 0.030479186829951883,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 150.0,
-            "impliedBlockTimeSeconds": 145.30334005877523,
-            "networkHashrateDerivedExpectedBlocks": 0.029427085308892646,
+            "impliedBlockTimeSeconds": 157.6364853438252,
+            "networkHashrateDerivedExpectedBlocks": 0.03203136801329736,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 0.9686889337251682,
+            "networkVsDifficultyMultiplier": 1.050909902292168,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -191,27 +191,27 @@
           "coin": "LTC"
         },
         {
-          "status": "WARNING",
+          "status": "PASS",
           "algorithm": "SCRYPT",
-          "feedExpectedBlocks": 0.08639777332370681,
-          "difficultyExpectedBlocks": 0.07843991185571024,
-          "signedDifferencePercent": 10.145169,
-          "absoluteDifferencePercent": 10.145169,
-          "difficulty": 33296837.87835,
+          "feedExpectedBlocks": 0.07543931062386178,
+          "difficultyExpectedBlocks": 0.07205601164073205,
+          "signedDifferencePercent": 4.695374,
+          "absoluteDifferencePercent": 4.695374,
+          "difficulty": 36367794.27393,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.07843871495764115,
+          "bdiffRefinedExpectedBlocks": 0.07205491215324974,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 60.0,
-            "impliedBlockTimeSeconds": 66.08710128280231,
-            "networkHashrateDerivedExpectedBlocks": 0.08639777332370681,
+            "impliedBlockTimeSeconds": 62.817224189425325,
+            "networkHashrateDerivedExpectedBlocks": 0.07543931062386178,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1014516880467051,
+            "networkVsDifficultyMultiplier": 1.046953736490422,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -220,8 +220,8 @@
           "coin": "DOGE"
         }
       ],
-      "feedExpectedReturnPercent": 102.3973,
-      "conditionalDifficultyExpectedReturnPercent": 94.60534818831945,
+      "feedExpectedReturnPercent": 93.7269,
+      "conditionalDifficultyExpectedReturnPercent": 89.47065967213643,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
@@ -231,27 +231,27 @@
       "currentSignal": "GOOD",
       "checks": [
         {
-          "status": "WARNING",
+          "status": "CRITICAL",
           "algorithm": "SHA256ASICBOOST",
-          "feedExpectedBlocks": 0.00885297634780358,
-          "difficultyExpectedBlocks": 0.00802125040147316,
-          "signedDifferencePercent": 10.369031,
-          "absoluteDifferencePercent": 10.369031,
-          "difficulty": 532930703260.4237,
+          "feedExpectedBlocks": 0.009453832219140704,
+          "difficultyExpectedBlocks": 0.008125722192764853,
+          "signedDifferencePercent": 16.344517,
+          "absoluteDifferencePercent": 16.344517,
+          "difficulty": 526078853802.22626,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.008021128006905265,
+          "bdiffRefinedExpectedBlocks": 0.008125598204083933,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 662.2141864199377,
-            "networkHashrateDerivedExpectedBlocks": 0.00885297634780358,
+            "impliedBlockTimeSeconds": 698.067100612305,
+            "networkHashrateDerivedExpectedBlocks": 0.009453832219140704,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1036903106998963,
+            "networkVsDifficultyMultiplier": 1.163445167687175,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -260,8 +260,8 @@
           "coin": "BCH"
         }
       ],
-      "feedExpectedReturnPercent": 103.0788,
-      "conditionalDifficultyExpectedReturnPercent": 93.39464889033152,
+      "feedExpectedReturnPercent": 114.1901,
+      "conditionalDifficultyExpectedReturnPercent": 98.14823288623825,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
@@ -271,27 +271,27 @@
       "currentSignal": "GOOD",
       "checks": [
         {
-          "status": "WARNING",
+          "status": "CRITICAL",
           "algorithm": "SHA256ASICBOOST",
-          "feedExpectedBlocks": 0.09026564119329139,
-          "difficultyExpectedBlocks": 0.08178529821109887,
-          "signedDifferencePercent": 10.369031,
-          "absoluteDifferencePercent": 10.369031,
-          "difficulty": 532930703260.4237,
+          "feedExpectedBlocks": 0.09676275330179308,
+          "difficultyExpectedBlocks": 0.08316915656124026,
+          "signedDifferencePercent": 16.344517,
+          "absoluteDifferencePercent": 16.344517,
+          "difficulty": 526078853802.22626,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.08178405026648505,
+          "bdiffRefinedExpectedBlocks": 0.08316788750062379,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 662.2141864199377,
-            "networkHashrateDerivedExpectedBlocks": 0.09026564119329139,
+            "impliedBlockTimeSeconds": 698.067100612305,
+            "networkHashrateDerivedExpectedBlocks": 0.09676275330179308,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1036903106998963,
+            "networkVsDifficultyMultiplier": 1.163445167687175,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -300,8 +300,8 @@
           "coin": "BCH"
         }
       ],
-      "feedExpectedReturnPercent": 105.0999,
-      "conditionalDifficultyExpectedReturnPercent": 95.22591651563216,
+      "feedExpectedReturnPercent": 116.8769,
+      "conditionalDifficultyExpectedReturnPercent": 100.45760307179681,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
@@ -313,10 +313,10 @@
         {
           "status": "WARNING",
           "algorithm": "SHA256ASICBOOST",
-          "feedExpectedBlocks": 3.099317014072578e-05,
+          "feedExpectedBlocks": 3.017114574398292e-05,
           "difficultyExpectedBlocks": 2.830768896719371e-05,
-          "signedDifferencePercent": 9.486755,
-          "absoluteDifferencePercent": 9.486755,
+          "signedDifferencePercent": 6.582864,
+          "absoluteDifferencePercent": 6.582864,
           "difficulty": 145088938867955.28,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
@@ -328,10 +328,10 @@
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 656.9205315907841,
-            "networkHashrateDerivedExpectedBlocks": 3.099317014072578e-05,
+            "impliedBlockTimeSeconds": 639.4971863428796,
+            "networkHashrateDerivedExpectedBlocks": 3.017114574398292e-05,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.0948675526513068,
+            "networkVsDifficultyMultiplier": 1.0658286439047993,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -340,8 +340,8 @@
           "coin": "BTC"
         }
       ],
-      "feedExpectedReturnPercent": 95.8851,
-      "conditionalDifficultyExpectedReturnPercent": 87.57691274225552,
+      "feedExpectedReturnPercent": 93.342,
+      "conditionalDifficultyExpectedReturnPercent": 87.57691274225553,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
@@ -353,25 +353,25 @@
         {
           "status": "WARNING",
           "algorithm": "SHA256ASICBOOST",
-          "feedExpectedBlocks": 0.0003162568381706712,
-          "difficultyExpectedBlocks": 0.0002888539690529971,
-          "signedDifferencePercent": 9.486755,
-          "absoluteDifferencePercent": 9.486755,
+          "feedExpectedBlocks": 0.00030910030945876377,
+          "difficultyExpectedBlocks": 0.00029000938492920904,
+          "signedDifferencePercent": 6.582864,
+          "absoluteDifferencePercent": 6.582864,
           "difficulty": 145088938867955.28,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.0002888495614912134,
+          "bdiffRefinedExpectedBlocks": 0.00029000495973717825,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 656.9205315907841,
-            "networkHashrateDerivedExpectedBlocks": 0.0003162568381706712,
+            "impliedBlockTimeSeconds": 639.4971863428796,
+            "networkHashrateDerivedExpectedBlocks": 0.00030910030945876377,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.0948675526513068,
+            "networkVsDifficultyMultiplier": 1.0658286439047993,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -380,38 +380,38 @@
           "coin": "BTC"
         }
       ],
-      "feedExpectedReturnPercent": 97.842,
-      "conditionalDifficultyExpectedReturnPercent": 89.36419667577097,
+      "feedExpectedReturnPercent": 95.6279,
+      "conditionalDifficultyExpectedReturnPercent": 89.72165346247405,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
     {
       "package": "Silver 5",
       "currency": "USDT",
-      "currentSignal": "BUY NOW",
+      "currentSignal": "GOOD",
       "checks": [
         {
-          "status": "WARNING",
+          "status": "CRITICAL",
           "algorithm": "SHA256ASICBOOST_USDT",
-          "feedExpectedBlocks": 0.00954732743390582,
-          "difficultyExpectedBlocks": 0.008650368080020072,
-          "signedDifferencePercent": 10.369031,
-          "absoluteDifferencePercent": 10.369031,
-          "difficulty": 532930703260.4237,
+          "feedExpectedBlocks": 0.010195309255936053,
+          "difficultyExpectedBlocks": 0.00876303373729543,
+          "signedDifferencePercent": 16.344517,
+          "absoluteDifferencePercent": 16.344517,
+          "difficulty": 526078853802.22626,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.008650236085878227,
+          "bdiffRefinedExpectedBlocks": 0.008762900024012085,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 662.2141864199377,
-            "networkHashrateDerivedExpectedBlocks": 0.00954732743390582,
+            "impliedBlockTimeSeconds": 698.067100612305,
+            "networkHashrateDerivedExpectedBlocks": 0.010195309255936053,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1036903106998963,
+            "networkVsDifficultyMultiplier": 1.163445167687175,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -420,38 +420,38 @@
           "coin": "BCH"
         }
       ],
-      "feedExpectedReturnPercent": 103.8212,
-      "conditionalDifficultyExpectedReturnPercent": 94.06732596633645,
+      "feedExpectedReturnPercent": 114.5045,
+      "conditionalDifficultyExpectedReturnPercent": 98.41849116376127,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     },
     {
       "package": "Silver 20",
       "currency": "USDT",
-      "currentSignal": "BUY NOW",
+      "currentSignal": "GOOD",
       "checks": [
         {
-          "status": "WARNING",
+          "status": "CRITICAL",
           "algorithm": "SHA256ASICBOOST_USDT",
-          "feedExpectedBlocks": 0.03784213419257216,
-          "difficultyExpectedBlocks": 0.034286913480806834,
-          "signedDifferencePercent": 10.369031,
-          "absoluteDifferencePercent": 10.369031,
-          "difficulty": 532930703260.4237,
+          "feedExpectedBlocks": 0.04059586776454537,
+          "difficultyExpectedBlocks": 0.03489280706304907,
+          "signedDifferencePercent": 16.344517,
+          "absoluteDifferencePercent": 16.344517,
+          "difficulty": 526078853802.22626,
           "formula": "hashrate_hps * duration_seconds / (difficulty * 2^32)",
           "differenceKind": "MODEL_DISAGREEMENT_NOT_A_VERIFIED_DATA_ERROR",
           "difficultyConvention": "CONDITIONAL_BDIFF_APPROXIMATION",
           "difficultyConventionVerifiedForUpstreamField": false,
-          "bdiffRefinedExpectedBlocks": 0.03428639030402643,
+          "bdiffRefinedExpectedBlocks": 0.0348922746410663,
           "constantApproximationErrorPercent": 0.0015259021896696368,
           "externalInputsIndependentlyVerified": false,
           "decomposition": {
             "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
             "targetBlockTimeSeconds": 600.0,
-            "impliedBlockTimeSeconds": 662.2141864199377,
-            "networkHashrateDerivedExpectedBlocks": 0.03784213419257216,
+            "impliedBlockTimeSeconds": 698.067100612305,
+            "networkHashrateDerivedExpectedBlocks": 0.04059586776454537,
             "feedVsNetworkFormulaPercent": 0.0,
-            "networkVsDifficultyMultiplier": 1.1036903106998963,
+            "networkVsDifficultyMultiplier": 1.163445167687175,
             "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
             "impliedIntervalIsObservedBlockInterval": false,
             "independentValidation": false
@@ -460,8 +460,8 @@
           "coin": "BCH"
         }
       ],
-      "feedExpectedReturnPercent": 102.8774,
-      "conditionalDifficultyExpectedReturnPercent": 93.2121684575516,
+      "feedExpectedReturnPercent": 113.984,
+      "conditionalDifficultyExpectedReturnPercent": 97.97113438574415,
       "conditionalEstimateIsVerifiedReturn": false,
       "conditionalAssumptions": "Quoted hashrate/duration, constant reported difficulty, existing reward field and fresh same-snapshot FX; delivery/fees and difficulty convention not independently verified."
     }
@@ -471,71 +471,71 @@
       "coin": "BCH",
       "algorithm": "SHA256ASICBOOST",
       "relayVersion": "2.9.0-history-recovery.2",
-      "uniqueChainTimestamps": 131,
-      "networkFormulaReconciledCount": 131,
-      "medianSignedDifferencePercent": 0.622177,
+      "uniqueChainTimestamps": 130,
+      "networkFormulaReconciledCount": 130,
+      "medianSignedDifferencePercent": 1.044449,
       "minimumSignedDifferencePercent": -14.251187,
-      "maximumSignedDifferencePercent": 14.726892,
-      "medianImpliedBlockTimeSeconds": 603.7330598181105,
+      "maximumSignedDifferencePercent": 17.496717,
+      "medianImpliedBlockTimeSeconds": 606.2666953024341,
       "independentEvidenceOfEdge": false
     },
     {
       "coin": "BCH",
       "algorithm": "SHA256ASICBOOST_USDT",
       "relayVersion": "2.9.0-history-recovery.2",
-      "uniqueChainTimestamps": 131,
-      "networkFormulaReconciledCount": 131,
-      "medianSignedDifferencePercent": 0.752411,
+      "uniqueChainTimestamps": 130,
+      "networkFormulaReconciledCount": 130,
+      "medianSignedDifferencePercent": 1.250229,
       "minimumSignedDifferencePercent": -14.251187,
-      "maximumSignedDifferencePercent": 14.726892,
-      "medianImpliedBlockTimeSeconds": 604.5144688114177,
+      "maximumSignedDifferencePercent": 17.496717,
+      "medianImpliedBlockTimeSeconds": 607.5013757530969,
       "independentEvidenceOfEdge": false
     },
     {
       "coin": "BTC",
       "algorithm": "SHA256ASICBOOST",
       "relayVersion": "2.9.0-history-recovery.2",
-      "uniqueChainTimestamps": 132,
-      "networkFormulaReconciledCount": 132,
-      "medianSignedDifferencePercent": 7.1517215,
+      "uniqueChainTimestamps": 131,
+      "networkFormulaReconciledCount": 131,
+      "medianSignedDifferencePercent": 7.347899,
       "minimumSignedDifferencePercent": -22.679421,
       "maximumSignedDifferencePercent": 28.667018,
-      "medianImpliedBlockTimeSeconds": 642.9103287061099,
+      "medianImpliedBlockTimeSeconds": 644.0873940785771,
       "independentEvidenceOfEdge": false
     },
     {
       "coin": "DOGE",
       "algorithm": "SCRYPT",
       "relayVersion": "2.9.0-history-recovery.2",
-      "uniqueChainTimestamps": 132,
-      "networkFormulaReconciledCount": 132,
-      "medianSignedDifferencePercent": 10.049202999999999,
+      "uniqueChainTimestamps": 131,
+      "networkFormulaReconciledCount": 131,
+      "medianSignedDifferencePercent": 10.145169,
       "minimumSignedDifferencePercent": -43.743542,
       "maximumSignedDifferencePercent": 104.324216,
-      "medianImpliedBlockTimeSeconds": 66.02952183686355,
+      "medianImpliedBlockTimeSeconds": 66.08710128280231,
       "independentEvidenceOfEdge": false
     },
     {
       "coin": "LTC",
       "algorithm": "SCRYPT",
       "relayVersion": "2.9.0-history-recovery.2",
-      "uniqueChainTimestamps": 132,
-      "networkFormulaReconciledCount": 132,
-      "medianSignedDifferencePercent": 2.2530704999999998,
+      "uniqueChainTimestamps": 131,
+      "networkFormulaReconciledCount": 131,
+      "medianSignedDifferencePercent": 2.433623,
       "minimumSignedDifferencePercent": -21.590934,
       "maximumSignedDifferencePercent": 26.461035,
-      "medianImpliedBlockTimeSeconds": 153.37960575239993,
+      "medianImpliedBlockTimeSeconds": 153.65043479374023,
       "independentEvidenceOfEdge": false
     }
   ],
   "marketContractsAndDependence": [
     {
       "algorithm": "EQUIHASH",
-      "observedAt": "2026-12-06T17:17:11.545527+00:00",
+      "observedAt": "2026-12-06T23:28:50.144367+00:00",
       "unitContract": {
         "status": "DISPLAY_UNITS_CONFIRMED_RAW_PRICE_UNVERIFIED",
         "source": "PUBLIC_MINING_ALGORITHMS",
-        "observedAt": "2026-12-06T17:17:11.545527+00:00",
+        "observedAt": "2026-12-06T23:28:50.144367+00:00",
         "currencyMarket": "BTC",
         "rawPriceDenominationVerified": false,
         "executableMarketPriceVerified": false,
@@ -550,7 +550,7 @@
         "priceScale": 8
       },
       "status": "OBSERVED",
-      "samplesWithVolumeIdentity": 96,
+      "samplesWithVolumeIdentity": 95,
       "maxAbsoluteProductVsVolumeErrorPercent": 0.0,
       "volumeEqualsPriceTimesSpeed": true,
       "volumeIsIndependentEvidence": false,
@@ -560,11 +560,11 @@
     },
     {
       "algorithm": "KHEAVYHASH",
-      "observedAt": "2026-12-06T17:17:11.545527+00:00",
+      "observedAt": "2026-12-06T23:28:50.144367+00:00",
       "unitContract": {
         "status": "DISPLAY_UNITS_CONFIRMED_RAW_PRICE_UNVERIFIED",
         "source": "PUBLIC_MINING_ALGORITHMS",
-        "observedAt": "2026-12-06T17:17:11.545527+00:00",
+        "observedAt": "2026-12-06T23:28:50.144367+00:00",
         "currencyMarket": "BTC",
         "rawPriceDenominationVerified": false,
         "executableMarketPriceVerified": false,
@@ -579,7 +579,7 @@
         "priceScale": 8
       },
       "status": "OBSERVED",
-      "samplesWithVolumeIdentity": 96,
+      "samplesWithVolumeIdentity": 95,
       "maxAbsoluteProductVsVolumeErrorPercent": 0.0,
       "volumeEqualsPriceTimesSpeed": true,
       "volumeIsIndependentEvidence": false,
@@ -589,11 +589,11 @@
     },
     {
       "algorithm": "SCRYPT",
-      "observedAt": "2026-12-06T17:17:11.545527+00:00",
+      "observedAt": "2026-12-06T23:28:50.144367+00:00",
       "unitContract": {
         "status": "DISPLAY_UNITS_CONFIRMED_RAW_PRICE_UNVERIFIED",
         "source": "PUBLIC_MINING_ALGORITHMS",
-        "observedAt": "2026-12-06T17:17:11.545527+00:00",
+        "observedAt": "2026-12-06T23:28:50.144367+00:00",
         "currencyMarket": "BTC",
         "rawPriceDenominationVerified": false,
         "executableMarketPriceVerified": false,
@@ -608,7 +608,7 @@
         "priceScale": 8
       },
       "status": "OBSERVED",
-      "samplesWithVolumeIdentity": 96,
+      "samplesWithVolumeIdentity": 95,
       "maxAbsoluteProductVsVolumeErrorPercent": 0.0,
       "volumeEqualsPriceTimesSpeed": true,
       "volumeIsIndependentEvidence": false,
@@ -618,11 +618,11 @@
     },
     {
       "algorithm": "SHA256ASICBOOST",
-      "observedAt": "2026-12-06T17:17:11.545527+00:00",
+      "observedAt": "2026-12-06T23:28:50.144367+00:00",
       "unitContract": {
         "status": "DISPLAY_UNITS_CONFIRMED_RAW_PRICE_UNVERIFIED",
         "source": "PUBLIC_MINING_ALGORITHMS",
-        "observedAt": "2026-12-06T17:17:11.545527+00:00",
+        "observedAt": "2026-12-06T23:28:50.144367+00:00",
         "currencyMarket": "BTC",
         "rawPriceDenominationVerified": false,
         "executableMarketPriceVerified": false,
@@ -637,7 +637,7 @@
         "priceScale": 8
       },
       "status": "OBSERVED",
-      "samplesWithVolumeIdentity": 96,
+      "samplesWithVolumeIdentity": 95,
       "maxAbsoluteProductVsVolumeErrorPercent": 0.0,
       "volumeEqualsPriceTimesSpeed": true,
       "volumeIsIndependentEvidence": false,
@@ -647,11 +647,11 @@
     },
     {
       "algorithm": "SHA256ASICBOOST_USDT",
-      "observedAt": "2026-12-06T17:17:11.545527+00:00",
+      "observedAt": "2026-12-06T23:28:50.144367+00:00",
       "unitContract": {
         "status": "DISPLAY_UNITS_CONFIRMED_RAW_PRICE_UNVERIFIED",
         "source": "PUBLIC_MINING_ALGORITHMS",
-        "observedAt": "2026-12-06T17:17:11.545527+00:00",
+        "observedAt": "2026-12-06T23:28:50.144367+00:00",
         "currencyMarket": "USDT",
         "rawPriceDenominationVerified": false,
         "executableMarketPriceVerified": false,
@@ -666,7 +666,7 @@
         "priceScale": 8
       },
       "status": "OBSERVED",
-      "samplesWithVolumeIdentity": 96,
+      "samplesWithVolumeIdentity": 95,
       "maxAbsoluteProductVsVolumeErrorPercent": 0.0,
       "volumeEqualsPriceTimesSpeed": true,
       "volumeIsIndependentEvidence": false,
@@ -684,9 +684,9 @@
     "No pricing-lag predictor or change to CURRENT is enabled."
   ],
   "inputSha256": {
-    "buy-feed.json": "c6d6b1ca38fd4ac7176bd882aab9ca7300473ff900763f8033c1213772860052",
-    "calibration/radar-snapshots.jsonl": "a7f3ad6b78f521f746217824c0bb064bd49187038b4896862bec31a197310120",
-    "calibration/public-market-history.jsonl": "ec95abca06863e2ac1b3874150720873bed53918a969db0721f25d560449c04e"
+    "buy-feed.json": "37a27833ded527d8e271cd08ef42f6b737cba6ded7b5c426a6b282d6e228b137",
+    "calibration/radar-snapshots.jsonl": "f560cb3e86f15a926f25eb3ebf25c3320de2adb205d9c19b43ecf37604b45b95",
+    "calibration/public-market-history.jsonl": "57a45cb9180201dd78db7045f6f8a02e1188ee3563eb48c3bd722599b491bc29"
   },
   "inputReadWarnings": {}
 }
