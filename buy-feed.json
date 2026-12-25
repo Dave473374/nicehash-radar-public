@@ -1,6 +1,6 @@
 {
-  "status": "BUY FEED OK",
-  "ok": true,
+  "status": "BUY FEED WARNING",
+  "ok": false,
   "relay_version": "2.9.0-history-recovery.2",
   "source_revision": "scheduler-recovery.2-sha256:38054c9b1d66a4855bdd29f85b4b3199e16638f1b3253113e5b5c0154bb37329",
   "upstream_status": 200,
@@ -98,12 +98,16 @@
     "newest_snapshot_at": "2026-12-25T18:50:26.123Z"
   },
   "production_health": {
-    "state": "READY",
-    "signal_engine_ready": true,
-    "reasons": [],
-    "checked_at": "2026-12-25T19:00:34.015302+00:00",
+    "state": "DEGRADED",
+    "signal_engine_ready": false,
+    "reasons": [
+      "INVALID_OR_STALE_TIMESTAMP",
+      "UPSTREAM_DECISION_GATE_NOT_READY",
+      "UPSTREAM_NOT_HEALTHY"
+    ],
+    "checked_at": "2026-12-25T23:21:54.930555+00:00",
     "source_checked_at": "2026-12-25T18:55:26.597Z",
-    "age_seconds": 307.418302,
+    "age_seconds": 15988.333555,
     "packages_checked": 12,
     "ready_packages": 12,
     "revision": "scheduler-recovery.2",
@@ -286,7 +290,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "NO_QUALIFYING_QUALITY_EDGE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "NOT_APPLICABLE",
@@ -300,75 +304,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -20.3692,
-        "mispricing_score_percent": 1.8449,
-        "economic_penalty_percent": -22.2141,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 100.0,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.39092592,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 858547.5717511,
-          "hashrate_hps_per_btc": 6.335e+18,
-          "quality_vs_24h_percent": 2.207,
-          "quality_vs_7d_percent": 1.0
-        },
-        "economics": {
-          "expected_return_percent": 77.7859,
-          "profitability_margin_percent": -22.2141,
-          "expected_reward_btc_equiv": 7.77859e-05,
-          "price_btc_equiv": 0.0001,
-          "break_even_risk": "ULTRA_LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 633500000000000,
-          "primary": {
-            "currency": "KAS",
-            "network_difficulty": 6278272.48618,
-            "network_hashpower_hps": 265634668950080450,
-            "block_time_seconds": 0.1,
-            "block_reward": 1.8354048,
-            "expected_blocks": 85.85475717511041
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -542,7 +481,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "NO_QUALIFYING_QUALITY_EDGE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "NOT_APPLICABLE",
@@ -556,75 +495,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -20.3632,
-        "mispricing_score_percent": 1.8509,
-        "economic_penalty_percent": -22.2141,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 100.0,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.00983136,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 858547.5717511,
-          "hashrate_hps_per_btc": 6.335e+18,
-          "quality_vs_24h_percent": 2.2156,
-          "quality_vs_7d_percent": 1.0
-        },
-        "economics": {
-          "expected_return_percent": 77.7859,
-          "profitability_margin_percent": -22.2141,
-          "expected_reward_btc_equiv": 0.0001555718,
-          "price_btc_equiv": 0.0002,
-          "break_even_risk": "ULTRA_LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 1267000000000000,
-          "primary": {
-            "currency": "KAS",
-            "network_difficulty": 6278272.48618,
-            "network_hashpower_hps": 265634668950080450,
-            "block_time_seconds": 0.1,
-            "block_reward": 1.8354048,
-            "expected_blocks": 171.70951435022081
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -799,7 +673,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "NOT_APPLICABLE",
@@ -813,75 +687,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -41.9082,
-        "mispricing_score_percent": -14.4721,
-        "economic_penalty_percent": -27.4361,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 1.08,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 1.08000222,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 108.58765767,
-          "hashrate_hps_per_btc": 35000000000.0,
-          "quality_vs_24h_percent": -12.5853,
-          "quality_vs_7d_percent": -18.8745
-        },
-        "economics": {
-          "expected_return_percent": 72.5639,
-          "profitability_margin_percent": -27.4361,
-          "expected_reward_btc_equiv": 7.25639e-05,
-          "price_btc_equiv": 0.0001,
-          "break_even_risk": "LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 3500000,
-          "primary": {
-            "currency": "ZEC",
-            "network_difficulty": 63827882217.46571,
-            "network_hashpower_hps": 46414114717,
-            "block_time_seconds": 25,
-            "block_reward": 0.41250002,
-            "expected_blocks": 0.010858765767116979
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -1056,7 +865,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "NOT_APPLICABLE",
@@ -1070,75 +879,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -38.9633,
-        "mispricing_score_percent": -13.6004,
-        "economic_penalty_percent": -25.3629,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 10.5679,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 10.56786909,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 111.69016218,
-          "hashrate_hps_per_btc": 18000000000.0,
-          "quality_vs_24h_percent": -11.7312,
-          "quality_vs_7d_percent": -17.9619
-        },
-        "economics": {
-          "expected_return_percent": 74.6371,
-          "profitability_margin_percent": -25.3629,
-          "expected_reward_btc_equiv": 0.0007463713,
-          "price_btc_equiv": 0.001,
-          "break_even_risk": "NORMAL"
-        },
-        "network_context": {
-          "duration_seconds": 7200,
-          "package_hashrate_hps": 18000000,
-          "primary": {
-            "currency": "ZEC",
-            "network_difficulty": 63827882217.46571,
-            "network_hashpower_hps": 46414114717,
-            "block_time_seconds": 25,
-            "block_reward": 0.41250002,
-            "expected_blocks": 0.11169016217606036
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -1320,7 +1064,7 @@
         "note": "Break-even block target uses expected merge-mining value as an offset; probability is therefore approximate."
       },
       "economic_signal": "FAIR",
-      "final_signal": "GOOD",
+      "final_signal": "WAIT",
       "decision": {
         "mining_signal": "GOOD",
         "economic_signal": "FAIR",
@@ -1340,7 +1084,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_WITH_PROFITABILITY_CAP",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "CRITICAL",
@@ -1363,10 +1107,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 150.0,
+              "targetBlockTimeSeconds": 150,
               "impliedBlockTimeSeconds": 172.9418077791638,
               "networkHashrateDerivedExpectedBlocks": 0.003332836790258957,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.1529453851944254,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -1391,10 +1135,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 60.0,
+              "targetBlockTimeSeconds": 60,
               "impliedBlockTimeSeconds": 90.29084017637372,
               "networkHashrateDerivedExpectedBlocks": 0.007446583401022739,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.5048473362728954,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -1404,83 +1148,12 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
       },
-      "calibrated_signal": "GOOD",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "GOOD",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "GOOD",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 54,
-          "current_signal_hits": 4,
-          "current_signal_hit_rate_percent": 7.4074,
-          "current_signal_hit_rate_lift_vs_overall": 2.3165
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "GOOD",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -0.6956,
-        "mispricing_score_percent": 7.4628,
-        "economic_penalty_percent": -8.1584,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 0.3327,
-          "merge_hit_probability_percent": 0.7419,
-          "primary_break_even_probability_percent_approx": 0.33272891,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 33.3283679,
-          "hashrate_hps_per_btc": 2642000000000000.0,
-          "quality_vs_24h_percent": 5.7784,
-          "quality_vs_7d_percent": 11.393
-        },
-        "economics": {
-          "expected_return_percent": 91.8416,
-          "profitability_margin_percent": -8.1584,
-          "expected_reward_btc_equiv": 9.18416e-05,
-          "price_btc_equiv": 0.0001,
-          "break_even_risk": "LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 264200000000,
-          "primary": {
-            "currency": "LTC",
-            "network_difficulty": 76607297.4261,
-            "network_hashpower_hps": 1902523405446244,
-            "block_time_seconds": 150,
-            "block_reward": 6.1875,
-            "expected_blocks": 0.003332836790258957
-          },
-          "merge": {
-            "currency": "DOGE",
-            "network_difficulty": 44751834.06755,
-            "network_hashpower_hps": 2128761493200067,
-            "block_time_seconds": 60,
-            "block_reward": 9900,
-            "expected_blocks": 0.007446583401022739
-          }
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
-      }
+      "upstream_final_signal": "GOOD"
     },
     {
       "name": "Palladium M",
@@ -1661,7 +1334,7 @@
         "note": "Break-even block target uses expected merge-mining value as an offset; probability is therefore approximate."
       },
       "economic_signal": "FAIR",
-      "final_signal": "GOOD",
+      "final_signal": "WAIT",
       "decision": {
         "mining_signal": "GOOD",
         "economic_signal": "FAIR",
@@ -1681,7 +1354,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_WITH_PROFITABILITY_CAP",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "CRITICAL",
@@ -1704,10 +1377,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 150.0,
+              "targetBlockTimeSeconds": 150,
               "impliedBlockTimeSeconds": 172.9418077791638,
               "networkHashrateDerivedExpectedBlocks": 0.034009568457752264,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.1529453851944254,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -1732,10 +1405,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 60.0,
+              "targetBlockTimeSeconds": 60,
               "impliedBlockTimeSeconds": 90.29084017637372,
               "networkHashrateDerivedExpectedBlocks": 0.07598784575759768,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.5048473362728954,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -1745,83 +1418,12 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
       },
-      "calibrated_signal": "GOOD",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "GOOD",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "GOOD",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 54,
-          "current_signal_hits": 4,
-          "current_signal_hit_rate_percent": 7.4074,
-          "current_signal_hit_rate_lift_vs_overall": 2.3165
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "GOOD",
-        "changed_from_current": false,
-        "edge_label": "NEUTRAL",
-        "edge_score": 1.034,
-        "mispricing_score_percent": 7.3153,
-        "economic_penalty_percent": -6.2813,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 3.3438,
-          "merge_hit_probability_percent": 7.3173,
-          "primary_break_even_probability_percent_approx": 3.34377439,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 34.00956846,
-          "hashrate_hps_per_btc": 1348000000000000.0,
-          "quality_vs_24h_percent": 5.7434,
-          "quality_vs_7d_percent": 10.983
-        },
-        "economics": {
-          "expected_return_percent": 93.7187,
-          "profitability_margin_percent": -6.2813,
-          "expected_reward_btc_equiv": 0.0009371871,
-          "price_btc_equiv": 0.001,
-          "break_even_risk": "LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 7200,
-          "package_hashrate_hps": 1348000000000,
-          "primary": {
-            "currency": "LTC",
-            "network_difficulty": 76607297.4261,
-            "network_hashpower_hps": 1902523405446244,
-            "block_time_seconds": 150,
-            "block_reward": 6.1875,
-            "expected_blocks": 0.034009568457752264
-          },
-          "merge": {
-            "currency": "DOGE",
-            "network_difficulty": 44751834.06755,
-            "network_hashpower_hps": 2128761493200067,
-            "block_time_seconds": 60,
-            "block_reward": 9900,
-            "expected_blocks": 0.07598784575759768
-          }
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
-      }
+      "upstream_final_signal": "GOOD"
     },
     {
       "name": "Silver S",
@@ -1995,7 +1597,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "PASS",
@@ -2018,10 +1620,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 595.6554866647489,
               "networkHashrateDerivedExpectedBlocks": 0.007263271674717299,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 0.9927591444412481,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -2031,75 +1633,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "NO BUY",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "NO BUY",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "NO BUY",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 29,
-          "current_signal_hits": 1,
-          "current_signal_hit_rate_percent": 3.4483,
-          "current_signal_hit_rate_lift_vs_overall": 1.0784
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "NO BUY",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -21.6186,
-        "mispricing_score_percent": -5.8668,
-        "economic_penalty_percent": -15.7518,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 0.7237,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.72369579,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 72.63271675,
-          "hashrate_hps_per_btc": 4.7e+19,
-          "quality_vs_24h_percent": -8.4608,
-          "quality_vs_7d_percent": 0.1859
-        },
-        "economics": {
-          "expected_return_percent": 84.2482,
-          "profitability_margin_percent": -15.7518,
-          "expected_reward_btc_equiv": 8.42482e-05,
-          "price_btc_equiv": 0.0001,
-          "break_even_risk": "ULTRA_LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 4700000000000000,
-          "primary": {
-            "currency": "BCH",
-            "network_difficulty": 538458336021.7754,
-            "network_hashpower_hps": 3882547874143452000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 0.007263271674717299
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -2274,7 +1811,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "PASS",
@@ -2297,10 +1834,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 595.6554866647489,
               "networkHashrateDerivedExpectedBlocks": 0.074487169089654,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 0.9927591444412481,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -2310,75 +1847,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "NO BUY",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "NO BUY",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "NO BUY",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 29,
-          "current_signal_hits": 1,
-          "current_signal_hit_rate_percent": 3.4483,
-          "current_signal_hit_rate_lift_vs_overall": 1.0784
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "NO BUY",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -19.1382,
-        "mispricing_score_percent": -5.5374,
-        "economic_penalty_percent": -13.6008,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 7.1781,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 7.17806161,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 74.48716909,
-          "hashrate_hps_per_btc": 2.41e+19,
-          "quality_vs_24h_percent": -8.1003,
-          "quality_vs_7d_percent": 0.4427
-        },
-        "economics": {
-          "expected_return_percent": 86.3992,
-          "profitability_margin_percent": -13.6008,
-          "expected_reward_btc_equiv": 0.0008639921,
-          "price_btc_equiv": 0.001,
-          "break_even_risk": "STRETCHED_BREAK_EVEN"
-        },
-        "network_context": {
-          "duration_seconds": 7200,
-          "package_hashrate_hps": 24100000000000000,
-          "primary": {
-            "currency": "BCH",
-            "network_difficulty": 538458336021.7754,
-            "network_hashpower_hps": 3882547874143452000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 0.074487169089654
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -2553,7 +2025,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "NO_QUALIFYING_QUALITY_EDGE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "CRITICAL",
@@ -2576,10 +2048,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 700.9337488810273,
               "networkHashrateDerivedExpectedBlocks": 3.271824976419585e-05,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.1682229148017123,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -2589,75 +2061,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -0.8629,
-        "mispricing_score_percent": -0.8629,
-        "economic_penalty_percent": 0.0,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 0.0033,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.00327177,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 0.3271825,
-          "hashrate_hps_per_btc": 4.499999999999999e+19,
-          "quality_vs_24h_percent": -1.4052,
-          "quality_vs_7d_percent": 0.4024
-        },
-        "economics": {
-          "expected_return_percent": 101.2221,
-          "profitability_margin_percent": 1.2221,
-          "expected_reward_btc_equiv": 0.0001012221,
-          "price_btc_equiv": 0.0001,
-          "break_even_risk": "POSITIVE_EV_JACKPOT_EXEMPT"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 4499999999999999.5,
-          "primary": {
-            "currency": "BTC",
-            "network_difficulty": 134676186573114.92,
-            "network_hashpower_hps": 825227516587594600000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 3.271824976419585e-05
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -2832,7 +2239,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "NO_QUALIFYING_QUALITY_EDGE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "CRITICAL",
@@ -2855,10 +2262,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 700.9337488810273,
               "networkHashrateDerivedExpectedBlocks": 0.0003373615086797084,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 1.1682229148017123,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -2868,75 +2275,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "WAIT",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "WAIT",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "WAIT",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 258,
-          "current_signal_hits": 6,
-          "current_signal_hit_rate_percent": 2.3256,
-          "current_signal_hit_rate_lift_vs_overall": 0.7273
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "WAIT",
-        "changed_from_current": false,
-        "edge_label": "NEUTRAL",
-        "edge_score": 0.5773,
-        "mispricing_score_percent": 0.5773,
-        "economic_penalty_percent": 0.0,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 0.0337,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.03373046,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 0.33736151,
-          "hashrate_hps_per_btc": 2.32e+19,
-          "quality_vs_24h_percent": -0.0267,
-          "quality_vs_7d_percent": 1.9867
-        },
-        "economics": {
-          "expected_return_percent": 104.3712,
-          "profitability_margin_percent": 4.3712,
-          "expected_reward_btc_equiv": 0.0010437122,
-          "price_btc_equiv": 0.001,
-          "break_even_risk": "POSITIVE_EV_JACKPOT_EXEMPT"
-        },
-        "network_context": {
-          "duration_seconds": 7200,
-          "package_hashrate_hps": 23200000000000000,
-          "primary": {
-            "currency": "BTC",
-            "network_difficulty": 134676186573114.92,
-            "network_hashpower_hps": 825227516587594600000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 0.0003373615086797084
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -3111,7 +2453,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "PASS",
@@ -3134,10 +2476,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 595.6554866647489,
               "networkHashrateDerivedExpectedBlocks": 0.007417809369924049,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 0.9927591444412481,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -3147,75 +2489,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "NO BUY",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "NO BUY",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "NO BUY",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 29,
-          "current_signal_hits": 1,
-          "current_signal_hit_rate_percent": 3.4483,
-          "current_signal_hit_rate_lift_vs_overall": 1.0784
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "NO BUY",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -19.6594,
-        "mispricing_score_percent": -4.8251,
-        "economic_penalty_percent": -14.8343,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 0.739,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 0.73903653,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 73.42370257,
-          "hashrate_hps_per_btc": 4.751184005132043e+19,
-          "quality_vs_24h_percent": -7.4309,
-          "quality_vs_7d_percent": 1.2552
-        },
-        "economics": {
-          "expected_return_percent": 85.1657,
-          "profitability_margin_percent": -14.8343,
-          "expected_reward_btc_equiv": 8.60407e-05,
-          "price_btc_equiv": 0.000101027449,
-          "break_even_risk": "ULTRA_LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 4800000000000000,
-          "primary": {
-            "currency": "BCH",
-            "network_difficulty": 538458336021.7754,
-            "network_hashpower_hps": 3882547874143452000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 0.007417809369924049
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     },
     {
@@ -3390,7 +2667,7 @@
         "overall_pass": true,
         "status": "PASS"
       },
-      "final_signal_reason": "QUALITY_BELOW_BASELINE",
+      "final_signal_reason": "DATA_QUALITY_UNAVAILABLE",
       "math_consistency_shadow": {
         "model_version": 2,
         "status": "PASS",
@@ -3413,10 +2690,10 @@
             "externalInputsIndependentlyVerified": false,
             "decomposition": {
               "status": "EXPLAINED_BY_TARGET_TIME_MODEL",
-              "targetBlockTimeSeconds": 600.0,
+              "targetBlockTimeSeconds": 600,
               "impliedBlockTimeSeconds": 595.6554866647489,
               "networkHashrateDerivedExpectedBlocks": 0.029671237479696196,
-              "feedVsNetworkFormulaPercent": 0.0,
+              "feedVsNetworkFormulaPercent": 0,
               "networkVsDifficultyMultiplier": 0.9927591444412481,
               "identity": "lambda_H/lambda_D = (D*2^32/H_network)/T_target",
               "impliedIntervalIsObservedBlockInterval": false,
@@ -3426,75 +2703,10 @@
           }
         ],
         "thresholds": {
-          "passMaxAbsoluteDifferencePercent": 5.0,
-          "warningMaxAbsoluteDifferencePercent": 15.0
+          "passMaxAbsoluteDifferencePercent": 5,
+          "warningMaxAbsoluteDifferencePercent": 15
         },
         "policy": "Conditional consistency only, not proof of source truth or pricing edge. CURRENT and existing disagreement thresholds are unchanged."
-      },
-      "calibrated_signal": "NO BUY",
-      "calibrated_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_OBSERVE_ONLY",
-        "signal": "NO BUY",
-        "changed_from_current": false,
-        "confidence": "LOW",
-        "current_signal": "NO BUY",
-        "evidence": {
-          "total_matched_orders": 344,
-          "total_hits": 11,
-          "total_hit_rate_percent": 3.1977,
-          "current_signal_orders": 29,
-          "current_signal_hits": 1,
-          "current_signal_hit_rate_percent": 3.4483,
-          "current_signal_hit_rate_lift_vs_overall": 1.0784
-        },
-        "rationale": "Calibration confidence is LOW; NEW/CALIBRATED mirrors CURRENT and records global HIT/MISS evidence without overriding production."
-      },
-      "edge_shadow": {
-        "model_version": 1,
-        "status": "LOW_CONFIDENCE_AUDIT_ONLY",
-        "production_override": false,
-        "current_signal": "NO BUY",
-        "changed_from_current": false,
-        "edge_label": "NEGATIVE",
-        "edge_score": -20.0381,
-        "mispricing_score_percent": -5.2038,
-        "economic_penalty_percent": -14.8343,
-        "formula": "edge_score = 0.7*q24 + 0.3*q7 + min(expected_return_percent - 100, 0); if one history window is unavailable, use the available window. Positive EV never boosts edge_score in shadow v1.",
-        "single_ticket_probability": {
-          "primary_hit_probability_percent": 2.9235,
-          "merge_hit_probability_percent": null,
-          "primary_break_even_probability_percent_approx": 2.92353679,
-          "profit_probability_note": "Break-even probability is the existing primary-chain Poisson approximation, not an exact P(profit), especially for merged mining."
-        },
-        "hashwork_value": {
-          "expected_blocks_per_btc": 73.42370257,
-          "hashrate_hps_per_btc": 4.751184005132043e+19,
-          "quality_vs_24h_percent": -7.9106,
-          "quality_vs_7d_percent": 1.1121
-        },
-        "economics": {
-          "expected_return_percent": 85.1657,
-          "profitability_margin_percent": -14.8343,
-          "expected_reward_btc_equiv": 0.0003441628,
-          "price_btc_equiv": 0.000404109796,
-          "break_even_risk": "LOW_BREAK_EVEN_NEGATIVE_EV"
-        },
-        "network_context": {
-          "duration_seconds": 3600,
-          "package_hashrate_hps": 19200000000000000,
-          "primary": {
-            "currency": "BCH",
-            "network_difficulty": 538458336021.7754,
-            "network_hashpower_hps": 3882547874143452000,
-            "block_time_seconds": 600,
-            "block_reward": 3.09375,
-            "expected_blocks": 0.029671237479696196
-          },
-          "merge": null
-        },
-        "calibration_confidence": "LOW",
-        "policy": "EDGE is shadow/audit only. It cannot raise, lower, replace, or otherwise modify CURRENT final_signal."
       }
     }
   ],
@@ -3729,43 +2941,22 @@
     "duration_seconds": 2.049,
     "history_write_ok": true,
     "state": "RUNNING",
-    "fresh": true,
+    "fresh": false,
     "automatic_purchase": false,
     "public_request_can_write_history": false,
-    "exactly_once_guaranteed": false,
-    "age_seconds": 307.213
+    "exactly_once_guaranteed": false
   },
-  "served_at": "2026-12-25T19:00:33.810Z",
+  "served_at": "2026-12-25T23:21:54.756Z",
   "upstream_production_health": {
-    "state": "READY",
-    "signal_engine_ready": true,
+    "state": "DEGRADED",
+    "signal_engine_ready": false,
     "collector_data_ok": true,
     "ready_packages": 12,
     "packages_checked": 12,
-    "reasons": [],
+    "reasons": [
+      "COLLECTOR_STALE"
+    ],
     "revision": "scheduler-recovery.2"
   },
-  "calibrated_shadow": {
-    "model_version": 1,
-    "model_use": "NEW_CALIBRATED_SHADOW_ONLY",
-    "production_model": "CURRENT",
-    "production_model_changed": false,
-    "confidence": "LOW",
-    "matched_orders": 344,
-    "hits": 11,
-    "misses": 333,
-    "observed_hit_rate_percent": 3.1977,
-    "roi_status": "UNAVAILABLE",
-    "source_report_version": 5,
-    "policy": "Shadow v1 is observe-only. LOW-confidence calibration cannot override CURRENT. Any future decision-rule activation requires a separately approved model version."
-  },
-  "edge_shadow": {
-    "model_version": 1,
-    "model_use": "EDGE_SHADOW_AUDIT_ONLY",
-    "production_model": "CURRENT",
-    "production_model_changed": false,
-    "calibration_confidence": "LOW",
-    "package_count": 12,
-    "formula_policy": "Mining mispricing is measured against 24h/7d historical hash-work-per-BTC quality. Negative EV penalizes the edge score; positive EV does not boost it. EDGE cannot modify final_signal."
-  }
+  "upstream_feed_status": "BUY FEED WARNING"
 }
